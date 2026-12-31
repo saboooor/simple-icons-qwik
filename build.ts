@@ -11,12 +11,13 @@ const legacyNames = new Map(
   [...aliases].map(([previous, name]) => [name, previous])
 );
 function render(name: string, icon: SimpleIcon) {
-  const previous = legacyNames.get(name);
-  return template
-    .replace('{{ICON_NAME}}', name)
-    .replace('{{PREVIOUS}}', previous ? ` legacyName="${previous}"` : '')
-    .replace('{{BRAND}}', () => JSON.stringify(icon.title))
-    .replace('{{PATH}}', () => JSON.stringify(icon.path));
+  const data = JSON.stringify({
+    name,
+    legacyName: legacyNames.get(name),
+    brandTitle: icon.title,
+    path: icon.path,
+  });
+  return template.replace('{{ICON}}', () => data);
 }
 
 const dir = 'src/components/icons';
