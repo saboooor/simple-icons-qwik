@@ -40,29 +40,28 @@ bun add simple-icons-qwik
 
 #### Include
 
-You can import the icon(s) you need as usual:
+For smaller client builds, import each icon directly. The Qwik v2 optimizer can emit chunks for unused icons when it processes the package root.
+
+```ts
+import SiActivision from 'simple-icons-qwik/icons/SiActivision';
+```
+
+The package root also supports named imports and namespace imports.
 
 ```ts
 import { SiGoogle } from 'simple-icons-qwik';
 ```
 
-or import them all at once:
+```tsx
+import { component$ } from '@qwik.dev/core';
+import * as Icons from 'simple-icons-qwik';
 
-```ts
-import * as Icons from "simple-icons-qwik";
-
-export const App = component$(() => {
-  return <div>
+export const App = component$(() => (
+  <div>
     <Icons.SiGoogle />
     <Icons.SiDiscord />
-  </div>;
-});
-```
-
-For smaller client builds, import the icons you use from their individual paths. The Qwik v2 optimizer can emit chunks for unused icons when it processes the package root.
-
-```ts
-import SiActivision from 'simple-icons-qwik/icons/SiActivision';
+  </div>
+));
 ```
 
 Use the upstream export name with an uppercase first letter. For example, `siActivision` becomes `SiActivision`. The older `SiActiviSion` import and `simple-SiActiviSion` class remain available.
@@ -75,21 +74,26 @@ Each icon is a filled SVG. By default, `fill="currentColor"` makes it follow the
 
 ```tsx
 <>
-  <SiGoogle size={32} color="#4285f4" role="img" aria-label="Google" />
-  <SiGoogle class="brand" fill="rebeccapurple" aria-hidden="true" />
+  <SiGoogle size="1em" color="#4285f4" role="img" title="Sign in with Google" />
+  <SiGoogle class="brand" fill="rebeccapurple" title="" aria-hidden="true" />
 </>
 ```
 
-- `size` sets both width and height in pixels and defaults to `24`.
-- `class` adds your classes alongside `simple` and the icon’s name classes, such as `simple-SiGoogle`.
+- `size` sets both dimensions to a number or an SVG length such as `1em`. It defaults to `24`.
+- `class` accepts Qwik class lists, including arrays and conditional objects. It adds your classes alongside `simple` and the icon’s name classes, such as `simple-SiGoogle`.
 - `stroke` adds an optional outline. `strokeWidth`, `strokeLinecap` and `strokeLinejoin` map to `stroke-width`, `stroke-linecap` and `stroke-linejoin`. Native SVG attributes take precedence if both spellings are supplied. Unset stroke options follow normal SVG defaults and CSS.
-- Each icon includes a `<title>` with the brand name. Use `aria-label` for a custom accessible name or `aria-hidden="true"` for a decorative icon.
+- Each icon includes a `<title>` with the brand name. Set `title` to replace it, or use `title=""` to suppress the tooltip. The optional `description` prop renders a `<desc>` element. Use `aria-hidden="true"` for decorative icons.
+- `viewBox` defaults to `0 0 24 24`. A native SVG `name` leaves the brand classes intact. You can nest `<defs>` inside the icon to supply a gradient or other paint source for its path.
+
+For icons mounted or switched on the client, use the text props above. Qwik 2.0.0-rc.6 can drop text inside slotted elements during client-side mounting.
 
 `IconProps` also accepts Qwik SVG attributes and events such as `style`, `role` and `onClick$`.
 
 ## Local development
 
 Run `vp install`, then `vp run build` to generate the icons and their declarations. Run `vp check` and `vp test run` to verify changes.
+
+After generating the icons, run `vp run dev` for the local demo. Run `vp run build.demo` for its production client and server builds in `dist` and `server`. The library output stays in `lib`.
 
 After updating the upstream package, `vp run build.icons` refreshes the generated modules and the exact alias paths in `package.json`. Keep the manifest changes with the dependency update. The generated source files stay outside version control.
 

@@ -13,7 +13,7 @@ export default defineConfig(({ mode }): UserConfig => {
     resolve: {
       tsconfigPaths: true,
     },
-    build: {
+    build: mode === "lib" ? {
       outDir: "lib",
       target: "es2020",
       lib: {
@@ -31,7 +31,7 @@ export default defineConfig(({ mode }): UserConfig => {
         // externalize deps that shouldn't be bundled into the library
         external: [/^node:/, ...Object.keys(pkg.peerDependencies)],
       },
-    },
+    } : undefined,
     plugins:
       mode === "test"
         ? [qwikVite()]

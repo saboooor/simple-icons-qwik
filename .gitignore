@@ -39,5 +39,7 @@ lerna-debug.log*
 
 # Project related
 /src/*.tsx
+!/src/root.tsx
+!/src/entry.ssr.tsx
 /src/index.ts
 /src/components/icons/*.tsx

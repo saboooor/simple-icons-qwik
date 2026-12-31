@@ -20,7 +20,9 @@
     "url": "https://github.com/saboooor/simple-icons-qwik.git"
   },
   "files": [
-    "lib"
+    "lib/**/*.js",
+    "lib/**/*.mjs",
+    "lib/**/*.d.ts"
   ],
   "type": "module",
   "sideEffects": false,
@@ -102,11 +104,12 @@
   },
   "scripts": {
     "build": "vp run build.icons && vp run build.lib && vp run build.types",
+    "build.demo": "vp run build.icons && vp build && vp build --ssr src/entry.ssr.tsx",
     "build.icons": "bun build.ts",
     "build.lib": "vp build --mode lib",
     "build.types": "tsc -p tsconfig.types.json --emitDeclarationOnly --incremental false",
     "dev": "vp dev --mode ssr",
-    "dev.debug": "node --inspect-brk ./node_modules/vite/bin/vite.js --mode ssr --force",
+    "dev.debug": "node --inspect-brk ./node_modules/vite-plus/bin/vp dev --mode ssr --force",
     "fmt": "vp fmt",
     "fmt.check": "vp fmt --check",
     "lint": "vp lint",
