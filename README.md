@@ -10,8 +10,8 @@
 
 <div align="center">
 
-  [![npm](https://img.shields.io/npm/v/simple-icons-qwik?color=blue)](https://www.npmjs.com/package/simple-icons-qwik)
-  ![NPM Downloads](https://img.shields.io/npm/dw/simple-icons-qwik)
+[![npm](https://img.shields.io/npm/v/simple-icons-qwik?color=blue)](https://www.npmjs.com/package/simple-icons-qwik)
+![NPM Downloads](https://img.shields.io/npm/dw/simple-icons-qwik)
 </div>
 
 # Simple Icons Qwik
@@ -43,7 +43,7 @@ bun add simple-icons-qwik
 You can import the icon(s) you need as usual:
 
 ```ts
-import { SiGoogle } from "simple-icons-qwik";
+import { SiGoogle } from 'simple-icons-qwik';
 ```
 
 or import them all at once:
@@ -59,21 +59,39 @@ export const App = component$(() => {
 });
 ```
 
-#### Props
-
-Simple Icon `Icon` component have these optional `props`:
+For smaller client builds, import the icons you use from their individual paths. The Qwik v2 optimizer can emit chunks for unused icons when it processes the package root.
 
 ```ts
-export interface IconProps extends QwikDOMAttributes {
-  size?: number,            // default: 24
-  color?: string,           // default: "currentColor"
-  strokeWidth?: number,     // default: 2
-  strokeLinecap?: "round" | "butt" | "square" | "inherit" | undefined,   // default: "round"
-  strokeLinejoin?: "round" | "inherit" | "miter" | "bevel" | undefined   // default: "round"
-}
+import SiActivision from 'simple-icons-qwik/icons/SiActivision';
 ```
 
-Notice that `IconProps` extends `QwikDOMAttributes` so `Icon` component also have attributes like `class`, `onClick$`, `key`, etc.
+Use the upstream export name with an uppercase first letter. For example, `siActivision` becomes `SiActivision`. The older `SiActiviSion` import and `simple-SiActiviSion` class remain available.
+
+This release uses Qwik v2. Install a compatible `@qwik.dev/core` peer in your app. CommonJS consumers need a Node release with synchronous ESM support (Node 20.19+, 22.12+ or a newer LTS).
+
+#### Props
+
+Each icon is a filled SVG. By default, `fill="currentColor"` makes it follow the surrounding text color. Set `color` to change the icon color. An explicit `fill`, including `none`, takes precedence. CSS classes and inline styles can override these SVG attributes. Use `fill="inherit"` to inherit a parent’s `fill` instead of its text color.
+
+```tsx
+<>
+  <SiGoogle size={32} color="#4285f4" role="img" aria-label="Google" />
+  <SiGoogle class="brand" fill="rebeccapurple" aria-hidden="true" />
+</>
+```
+
+- `size` sets both width and height in pixels and defaults to `24`.
+- `class` adds your classes alongside `simple` and the icon’s name classes, such as `simple-SiGoogle`.
+- `stroke` adds an optional outline. `strokeWidth`, `strokeLinecap` and `strokeLinejoin` map to `stroke-width`, `stroke-linecap` and `stroke-linejoin`. Native SVG attributes take precedence if both spellings are supplied. Unset stroke options follow normal SVG defaults and CSS.
+- Each icon includes a `<title>` with the brand name. Use `aria-label` for a custom accessible name or `aria-hidden="true"` for a decorative icon.
+
+`IconProps` also accepts Qwik SVG attributes and events such as `style`, `role` and `onClick$`.
+
+## Local development
+
+Run `vp install`, then `vp run build` to generate the icons and their declarations. Run `vp check` and `vp test run` to verify changes.
+
+After updating the upstream package, `vp run build.icons` refreshes the generated modules and the exact alias paths in `package.json`. Keep the manifest changes with the dependency update. The generated source files stay outside version control.
 
 ## Community
 
@@ -82,4 +100,4 @@ Join the [Luminescent Discord server](https://discord.gg/sf5Hty88TR) for support
 ## License
 
 Simple Icons is licensed under the CC0 License
-This library is licensed under [MIT License](https://github.com/LuminescentDev/simple-icons-qwik/blob/main/LICENSE "https://github.com/LuminescentDev/simple-icons-qwik/blob/main/LICENSE").
+This library is licensed under [MIT License](https://github.com/LuminescentDev/simple-icons-qwik/blob/main/LICENSE 'https://github.com/LuminescentDev/simple-icons-qwik/blob/main/LICENSE').

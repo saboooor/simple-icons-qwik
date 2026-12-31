@@ -28,34 +28,91 @@
   "types": "./lib/index.d.ts",
   "exports": {
     ".": {
-      "import": "./lib/index.qwik.mjs",
-      "require": "./lib/index.qwik.cjs",
-      "types": "./lib/index.d.ts"
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.qwik.mjs"
     },
     "./base-icon": {
-      "import": "./lib/components/base-icon.qwik.mjs",
-      "require": "./lib/components/base-icon.qwik.cjs",
-      "types": "./lib/components/base-icon.d.ts"
+      "types": "./lib/components/base-icon.d.ts",
+      "default": "./lib/components/base-icon.qwik.mjs"
     },
-    "./icons/*": {
-      "import": "./lib/components/icons/*.qwik.mjs",
-      "require": "./lib/components/icons/*.qwik.cjs",
-      "types": "./lib/components/icons/*.d.ts"
-    }
+    "./icons/*": "./lib/components/icons/*.qwik.js",
+    "./icons/Si99deSigns": "./lib/components/icons/Si99designs.qwik.js",
+    "./icons/SiActiviSion": "./lib/components/icons/SiActivision.qwik.js",
+    "./icons/SiAiraSia": "./lib/components/icons/SiAirasia.qwik.js",
+    "./icons/SiAnSible": "./lib/components/icons/SiAnsible.qwik.js",
+    "./icons/SiAntdeSign": "./lib/components/icons/SiAntdesign.qwik.js",
+    "./icons/SiApachenetbeanSide": "./lib/components/icons/SiApachenetbeanside.qwik.js",
+    "./icons/SiApplemuSic": "./lib/components/icons/SiApplemusic.qwik.js",
+    "./icons/SiAppSignal": "./lib/components/icons/SiAppsignal.qwik.js",
+    "./icons/SiAtlasSian": "./lib/components/icons/SiAtlassian.qwik.js",
+    "./icons/SiBandSintown": "./lib/components/icons/SiBandsintown.qwik.js",
+    "./icons/SiBaSicattentiontoken": "./lib/components/icons/SiBasicattentiontoken.qwik.js",
+    "./icons/SiBlackmagicdeSign": "./lib/components/icons/SiBlackmagicdesign.qwik.js",
+    "./icons/SiCeSium": "./lib/components/icons/SiCesium.qwik.js",
+    "./icons/SiCodeSignal": "./lib/components/icons/SiCodesignal.qwik.js",
+    "./icons/SiContenSis": "./lib/components/icons/SiContensis.qwik.js",
+    "./icons/SiCssdeSignawards": "./lib/components/icons/SiCssdesignawards.qwik.js",
+    "./icons/SiDepoSitphotos": "./lib/components/icons/SiDepositphotos.qwik.js",
+    "./icons/SiDocSify": "./lib/components/icons/SiDocsify.qwik.js",
+    "./icons/SiEcoSia": "./lib/components/icons/SiEcosia.qwik.js",
+    "./icons/SiEspresSif": "./lib/components/icons/SiEspressif.qwik.js",
+    "./icons/SiExpenSify": "./lib/components/icons/SiExpensify.qwik.js",
+    "./icons/SiFosSilscm": "./lib/components/icons/SiFossilscm.qwik.js",
+    "./icons/SiFuSionauth": "./lib/components/icons/SiFusionauth.qwik.js",
+    "./icons/SiGitextenSions": "./lib/components/icons/SiGitextensions.qwik.js",
+    "./icons/SiGoogleasSistant": "./lib/components/icons/SiGoogleassistant.qwik.js",
+    "./icons/SiHepSiemlak": "./lib/components/icons/SiHepsiemlak.qwik.js",
+    "./icons/SiHomeasSistant": "./lib/components/icons/SiHomeassistant.qwik.js",
+    "./icons/SiHomeasSistantcommunitystore": "./lib/components/icons/SiHomeassistantcommunitystore.qwik.js",
+    "./icons/SiHypotheSis": "./lib/components/icons/SiHypothesis.qwik.js",
+    "./icons/SiImmerSivetranslate": "./lib/components/icons/SiImmersivetranslate.qwik.js",
+    "./icons/SiInteractiondeSignfoundation": "./lib/components/icons/SiInteractiondesignfoundation.qwik.js",
+    "./icons/SiJitSi": "./lib/components/icons/SiJitsi.qwik.js",
+    "./icons/SiLinuxprofesSionalinstitute": "./lib/components/icons/SiLinuxprofessionalinstitute.qwik.js",
+    "./icons/SiMagaSinsu": "./lib/components/icons/SiMagasinsu.qwik.js",
+    "./icons/SiMaterialdeSign": "./lib/components/icons/SiMaterialdesign.qwik.js",
+    "./icons/SiMaterialdeSignicons": "./lib/components/icons/SiMaterialdesignicons.qwik.js",
+    "./icons/SiMSi": "./lib/components/icons/SiMsi.qwik.js",
+    "./icons/SiMSibuSiness": "./lib/components/icons/SiMsibusiness.qwik.js",
+    "./icons/SiMultiSim": "./lib/components/icons/SiMultisim.qwik.js",
+    "./icons/SiMuSicbrainz": "./lib/components/icons/SiMusicbrainz.qwik.js",
+    "./icons/SiNameSilo": "./lib/components/icons/SiNamesilo.qwik.js",
+    "./icons/SiNeteasecloudmuSic": "./lib/components/icons/SiNeteasecloudmusic.qwik.js",
+    "./icons/SiNSis": "./lib/components/icons/SiNsis.qwik.js",
+    "./icons/SiObSidian": "./lib/components/icons/SiObsidian.qwik.js",
+    "./icons/SiOpencontainerSinitiative": "./lib/components/icons/SiOpencontainersinitiative.qwik.js",
+    "./icons/SiPagespeedinSights": "./lib/components/icons/SiPagespeedinsights.qwik.js",
+    "./icons/SiPeakdeSign": "./lib/components/icons/SiPeakdesign.qwik.js",
+    "./icons/SiPerSistent": "./lib/components/icons/SiPersistent.qwik.js",
+    "./icons/SiPlauSibleanalytics": "./lib/components/icons/SiPlausibleanalytics.qwik.js",
+    "./icons/SiPluralSight": "./lib/components/icons/SiPluralsight.qwik.js",
+    "./icons/SiPoSit": "./lib/components/icons/SiPosit.qwik.js",
+    "./icons/SiPrivatediviSion": "./lib/components/icons/SiPrivatedivision.qwik.js",
+    "./icons/SiProcesSingfoundation": "./lib/components/icons/SiProcessingfoundation.qwik.js",
+    "./icons/SiProSieben": "./lib/components/icons/SiProsieben.qwik.js",
+    "./icons/SiRubySinatra": "./lib/components/icons/SiRubysinatra.qwik.js",
+    "./icons/SiSesSion": "./lib/components/icons/SiSession.qwik.js",
+    "./icons/SiSesSionize": "./lib/components/icons/SiSessionize.qwik.js",
+    "./icons/SiSubverSion": "./lib/components/icons/SiSubversion.qwik.js",
+    "./icons/SiTranSifex": "./lib/components/icons/SiTransifex.qwik.js",
+    "./icons/SiTransmisSion": "./lib/components/icons/SiTransmission.qwik.js",
+    "./icons/SiVorondeSign": "./lib/components/icons/SiVorondesign.qwik.js",
+    "./icons/SiWikiverSity": "./lib/components/icons/SiWikiversity.qwik.js",
+    "./icons/SiYoutubemuSic": "./lib/components/icons/SiYoutubemusic.qwik.js"
   },
   "scripts": {
-    "build": "bun build.icons && qwik build",
+    "build": "vp run build.icons && vp run build.lib && vp run build.types",
     "build.icons": "bun build.ts",
     "build.lib": "vp build --mode lib",
     "build.types": "tsc -p tsconfig.types.json --emitDeclarationOnly --incremental false",
     "dev": "vp dev --mode ssr",
     "dev.debug": "node --inspect-brk ./node_modules/vite/bin/vite.js --mode ssr --force",
-    "fmt": "prettier --write .",
-    "fmt.check": "prettier --check .",
+    "fmt": "vp fmt",
+    "fmt.check": "vp fmt --check",
     "lint": "vp lint",
     "release": "np",
     "start": "vp dev --open --mode ssr",
-    "test": "echo \"No test specified\" && exit 0",
+    "test": "vp test run",
     "qwik": "qwik",
     "prepare": "vp config"
   },
@@ -85,7 +142,10 @@
     }
   },
   "engines": {
-    "node": ">=16.8.0 <18.0.0 || >=18.11"
+    "node": "^20.3.0 || >=21.0.0"
   },
-  "qwik": "./lib/index.qwik.mjs"
+  "qwik": "./lib/index.qwik.mjs",
+  "peerDependencies": {
+    "@qwik.dev/core": "^2.0.0-rc.6"
+  }
 }
